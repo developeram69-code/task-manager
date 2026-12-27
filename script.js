@@ -1,7 +1,7 @@
 const taskInput = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 const taskList = document.getElementById("taskList");
-
+const searchInput = document.getElementById("searchInput");
 function addTask() {
   const taskText = taskInput.value.trim();
 
@@ -30,3 +30,15 @@ function addTask() {
 }
 
 addBtn.addEventListener("click", addTask);
+
+searchInput.addEventListener("input", function () {
+  const searchText = searchInput.value.toLowerCase();
+
+  const tasks = taskList.querySelectorAll("li");
+
+  tasks.forEach(function (task) {
+    const taskText = task.querySelector("span").textContent.toLowerCase();
+
+    task.style.display = taskText.includes(searchText) ? "flex" : "none";
+  });
+});
